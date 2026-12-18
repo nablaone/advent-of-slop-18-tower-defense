@@ -1,32 +1,33 @@
-# My Advent of AI Slop entry
+# Elves vs Orcs: Defend the Palace of Culture and Science
 
-A template for [Advent of AI Slop](https://advent-of-slop.quesma.com): one small web page a day, 1 to 24 December
-2026, built with any AI tool and published on your own GitHub Pages. One copy of this template per day.
+Day 18 of [Advent of AI Slop](https://advent-of-slop.quesma.com): **Tower defense**.
 
-1. **Use this template** (the green button above) to make your own copy. Owner: you. Visibility: public. Name: the
-   one shown behind the day's door, such as `advent-of-slop-01-living-fishtank`.
-2. Switch on publishing, as below.
-3. Tell your coding agent what you want to build, and give it the instructions shown next to the day's idea.
+Play: https://nablaone.github.io/advent-of-slop-18-tower-defense/
 
-## Publishing
+A horde of orcs marches on the Pałac Kultury i Nauki in Warsaw. The elves on its terraces have bows and rainbow
+arrows. Point at the horde and the elves shoot by themselves. A hit turns an orc into a unicorn, which flies away
+happy. Hitting a unicorn turns it back into a very angry orc and costs 50 points. A new elf joins after every wave.
 
-Every push to `main` publishes the page at `https://<you>.github.io/<repository>/`. GitHub needs it switched on
-once per repository:
+3D, cartoon style, made with [three.js](https://threejs.org/). Everything in the scene (palace, elves, orcs,
+unicorns, Warsaw) is built from simple shapes in code.
 
-- **Settings > Pages > Source: GitHub Actions**
-- or, with the GitHub CLI: `gh api -X POST "repos/{owner}/{repo}/pages" -f build_type=workflow`
+## Sources
 
-If a "Publish" run failed before that, open it in the **Actions** tab and press **Re-run all jobs**.
+- [three.js](https://threejs.org/), the 3D engine (MIT).
+- Fonts [Lilita One](https://fonts.google.com/specimen/Lilita+One) and [Nunito](https://fonts.google.com/specimen/Nunito)
+  from Google Fonts (SIL Open Font License).
+- All models, textures and sounds are made in code. Sounds are synthesised with the Web Audio API.
 
-## More
+## How it was made
 
-Step by step, from no GitHub account at all: [how to start](https://advent-of-slop.quesma.com/start/).
+Built in one session with Claude Code (agent) on Claude Opus 5.5 (model). It wrote the models, game logic and
+effects, played the game with a self-aiming test mode in Chrome to tune it, and took the preview picture.
+Tokens used: about 250k in total. This is an estimate; the agent has no exact counter.
 
-It is Vite and TypeScript with pnpm, and a workflow that publishes every push to `main`. What you build is yours
-to choose. Details for you and your agent: [AGENTS.md](AGENTS.md).
+## Commands
 
 ```sh
 pnpm install
 pnpm dev      # http://localhost:5173/
-pnpm build
+pnpm build    # typecheck and build to dist/
 ```
