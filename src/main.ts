@@ -240,9 +240,9 @@ function spawnOrc(kind: OrcKind, at?: THREE.Vector3, falling = false): Orc {
 
 function waveList(n: number): OrcKind[] {
   const list: OrcKind[] = [];
-  const grunts = 5 + n * 4;
-  const goblins = n >= 3 ? (n - 2) * 3 : 0;
-  const brutes = n >= 4 ? (n - 3) * 2 : n === 2 ? 1 : 0;
+  const grunts = 14 + n * 8;
+  const goblins = n >= 2 ? (n - 1) * 5 : 0;
+  const brutes = n >= 3 ? (n - 2) * 3 : 0;
   for (let i = 0; i < grunts; i++) list.push('grunt');
   for (let i = 0; i < goblins; i++) list.push('goblin');
   for (let i = 0; i < brutes; i++) list.push('brute');
@@ -464,28 +464,38 @@ function update(dt: number): void {
     if (toSpawn.length > 0) {
       spawnT -= dt;
       if (spawnT <= 0) {
-        spawnOrc(toSpawn.pop()!);
-        spawnT = Math.max(0.28, 1.4 - wave * 0.12) * rand(0.6, 1.4);
+        // Orcs come in packs.
+        const a = rand(-2.0, 2.0);
+        const pack = Math.min(toSpawn.length, 2 + Math.floor(Math.random() * (2 + wave / 2)));
+        for (let i = 0; i < pack; i++) {
+          const r = rand(62, 72);
+          const b = a + rand(-0.12, 0.12);
+          spawnOrc(toSpawn.pop()!, new THREE.Vector3(Math.sin(b) * r, 0, Math.cos(b) * r));
+        }
+        spawnT = Math.max(0.5, 2.0 - wave * 0.15) * rand(0.6, 1.4);
       }
     } else if (orcs.length === 0) {
       if (pauseT <= 0) {
         pauseT = 3.2;
         if (mode === 'play' && wave > 0) {
-          showBanner(`<b>Wave ${wave} cleared!</b><span>${elves.length < ELF_SPOTS.length ? 'A new elf has arrived from Kraków.' : 'The elves had coffee. They shoot faster.'}</span>`, 3);
+          showBanner(`<b>Wave ${wave} cleared!</b><span>${elves.length < ELF_SPOTS.length ? 'Two new elves have arrived from Kraków.' : 'The elves had coffee. They shoot faster.'}</span>`, 3);
           sfx.fanfare();
           score += 50 * wave;
         }
       }
       pauseT -= dt;
       if (pauseT <= 0) {
-        if (wave > 0) addElf();
+        if (wave > 0) {
+          addElf();
+          addElf();
+        }
         startWave();
       }
     }
   }
 
   // Elves.
-  const interval = Math.max(0.55, 1.25 * Math.pow(0.95, wave - 1));
+  const interval = Math.max(0.28, 0.6 * Math.pow(0.93, wave - 1));
   for (const e of elves) {
     const p = e.m.group.position;
     const want = Math.atan2(aim.x - p.x, aim.z - p.z);
@@ -719,7 +729,7 @@ function reset(newMode: Mode): void {
   harmed = 0;
   toSpawn = [];
   pauseT = 0;
-  for (let i = 0; i < (newMode === 'title' ? 6 : 3); i++) addElf();
+  for (let i = 0; i < (newMode === 'title' ? 12 : 6); i++) addElf();
   if (newMode === 'play') {
     pauseT = 0.01;
   }

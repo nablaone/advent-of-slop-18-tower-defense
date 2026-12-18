@@ -6,7 +6,7 @@ Play: https://nablaone.github.io/advent-of-slop-18-tower-defense/
 
 A horde of orcs marches on the Pałac Kultury i Nauki in Warsaw. The elves on its terraces have bows and rainbow
 arrows. Point at the horde and the elves shoot by themselves. A hit turns an orc into a unicorn, which flies away
-happy. Hitting a unicorn turns it back into a very angry orc and costs 50 points. A new elf joins after every wave.
+happy. Hitting a unicorn turns it back into a very angry orc and costs 50 points. Six elves start, two more join after every wave (up to 24), and orcs come in packs.
 
 3D, cartoon style, made with [three.js](https://threejs.org/). Everything in the scene (palace, elves, orcs,
 unicorns, Warsaw) is built from simple shapes in code.
